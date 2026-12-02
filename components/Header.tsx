@@ -14,10 +14,7 @@ export function Header() {
           ))}
           <JoinButton size="sm" />
         </nav>
-        <div className="flex items-center gap-3 sm:hidden">
-          <Link href="/about/" className="text-sm font-medium text-muted">How it works</Link>
-          <JoinButton size="sm" className="!px-3" />
-        </div>
+        <JoinButton size="sm" className="whitespace-nowrap sm:hidden" />
       </div>
     </header>
   );
