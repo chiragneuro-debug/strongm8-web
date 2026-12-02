@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal policy changes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful legal review memo, calm and exact, for one decision-maker.
+   IDEA: a lawyer's redline bundle: each clause on its own sheet, struck text and inserted text, a sign-off box.
+   PICTURE: the progress strip of 41 sign-off boxes, filling as decisions are made; then the redlined clauses.
+   COLOUR and TYPE: paper white, ink, StrongM8 navy for decisions; red strike and green insert as in any redline. Inter for UI, Source Serif for legal text.
+   LAYOUT: one 760px column; sticky filter row; each change a sheet with before/after stacked, sign-off at its foot. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#14171b);--card:light-dark(#fff,#1c2026);--ink:light-dark(#1c2630,#e8ebef);--muted:light-dark(#5f6979,#a3acb9);--line:light-dark(#e3e7ed,#2c323a);--navy:light-dark(#2b4c7e,#8fb0e0);--navytint:light-dark(#eaf0f7,#22324a);--del:light-dark(#fdecea,#3a2224);--delink:light-dark(#8a1c12,#f2b8b0);--add:light-dark(#e8f4ea,#1f3326);--addink:light-dark(#1e5b2a,#b6e2bf);--warn:light-dark(#fcf1e6,#3a2c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:36px 0 18px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px;margin:6px 0 8px}
+.strip a{display:block;height:30px;border-radius:5px;border:1px solid var(--line);background:var(--card);font:600 10px/28px Inter;text-align:center;color:var(--muted);text-decoration:none}
+.strip a.approved{background:var(--navy);border-color:var(--navy);color:var(--card)}
+.strip a.rejected{background:var(--del);border-color:var(--delink);color:var(--delink)}
+.strip a.changes{background:var(--warn);border-color:#e08a3c;color:var(--ink)}
+.count{font-size:14px;color:var(--muted)}.count b{color:var(--ink)}
+.status{font-size:13px;color:var(--muted);margin-top:4px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:6px;overflow-x:auto}
+nav.bar button{flex:none;font:500 14px Inter;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
+nav.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;scroll-margin-top:70px}
+.sheet .hd{padding:18px 20px 6px}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.id{font:700 13px Inter;background:var(--navytint);color:var(--navy);padding:2px 8px;border-radius:6px}
+.sheet h2{font-size:19px;line-height:1.3;margin:8px 0 6px}
+.why{color:var(--muted);font-size:15px;margin:0 0 6px}
+.opts{padding:4px 20px 6px;display:grid;gap:6px}
+.opts label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:15px}
+.opts input{width:18px;height:18px;accent-color:var(--navy)}
+.opts .rec{font-size:12px;color:var(--navy);font-weight:600;margin-left:auto}
+.ed{padding:6px 20px}
+.lab{font:600 12px Inter;color:var(--muted);margin:10px 0 4px}
+.txt{font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.6;border-radius:8px;padding:10px 14px}
+.txt p{margin:0 0 .6em}.txt p:last-child{margin:0}.txt ul{margin:.2em 0 .6em 1.2em;padding:0}
+.old{background:var(--del);color:var(--delink);text-decoration:line-through;text-decoration-thickness:1px}
+.new{background:var(--add);color:var(--addink)}
+.anchor{font-size:14px;color:var(--muted);font-style:italic}
+.so{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 20px 18px;border-top:1px dashed var(--line);margin-top:12px}
+.so button{font:600 15px Inter;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.so button.ap[aria-pressed=true]{background:var(--navy);color:var(--card);border-color:var(--navy)}
+.so button.rj[aria-pressed=true]{background:var(--del);color:var(--delink);border-color:var(--delink)}
+.so button.ch[aria-pressed=true]{background:var(--warn);border-color:#e08a3c}
+.so button:focus-visible,nav.bar button:focus-visible,.opts label:focus-within{outline:3px solid var(--navy);outline-offset:2px}
+.note{flex:1 1 100%;display:none}
+.note.show{display:block}
+.note textarea{width:100%;min-height:70px;font:16px/1.5 Inter;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.saved{font-size:13px;color:var(--muted)}
+.draft{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,32px);margin:18px 0;font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.65}
+.draft p{margin:0 0 .8em}.draft ul{margin:0 0 .8em 1.2em}
+.draft .cd{background:var(--del);color:var(--delink);text-decoration:line-through;text-decoration-thickness:1px;border-left:3px solid var(--delink);padding:4px 10px;margin:6px 0;position:relative}
+.draft .ca{background:var(--add);color:var(--addink);border-left:3px solid var(--addink);padding:4px 10px;margin:6px 0;position:relative}
+.draft .cd::before,.draft .ca::before{content:attr(data-c);font:700 11px Inter;display:inline-block;margin-right:6px;text-decoration:none}
+.legend{font-size:14px;color:var(--muted)}
+.foot{color:var(--muted);font-size:14px;padding:20px 0 60px}
+.hide{display:none}
+@media (prefers-reduced-motion:no-preference){.strip a{transition:background .2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>StrongM8 legal policies: 41 proposed changes</h1>
+  <p class="lede">Each change shows the current wording (struck through) and the proposed wording. Approve or reject each one, or ask for changes. Only approved changes go into the policies. Nothing is published until all are decided and you confirm.</p>
+  <div class="strip" id="strip"></div>
+  <div class="count" id="count"></div>
+  <div class="status" id="status">Connecting…</div>
+</header>
+<nav class="bar" id="bar"></nav>
+<main id="main"></main>
+<p class="foot">Drafted by Claude for Chirag Jain, 2 December 2026. This is not legal advice: because these policies cover health data, have a lawyer review the final Privacy Policy before relying on it. “[the date it goes live]” is filled in when the policies are published.</p>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const items = D.items, byId = Object.fromEntries(items.map(i => [i.id, i]));
+const state = {};           // id -> {status, option, note}
+let db = null, filter = 'all';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+
+const FILTERS = [['all','All'],['open','Undecided'],['terms','Terms'],['privacy','Privacy'],['refunds','Refunds'],['d-terms','Full draft: Terms'],['d-privacy','Full draft: Privacy'],['d-refunds','Full draft: Refunds']];
+$('#bar').innerHTML = FILTERS.map(([k,l]) => `<button data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join('');
+$('#bar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; for (const x of $('#bar').children) x.setAttribute('aria-pressed', x === b); render(); scrollTo({top: $('#bar').offsetTop - 0}); });
+
+function editHtml(e) {
+  // Proposed text comes from Claude's own drafts in this page, not from viewers.
+  const old = e.op === 'insert_after'
+    ? `<div class="lab">Added after</div><div class="anchor">“${esc(e.anchor)}…”</div>`
+    : `<div class="lab">Current wording</div><div class="txt old">${e.before}</div>`;
+  const nw = e.op === 'delete' ? `<div class="lab">Proposed</div><div class="anchor">Removed.</div>` : `<div class="lab">Proposed wording</div><div class="txt new">${e.after}</div>`;
+  return `<div class="ed">${old}${nw}</div>`;
+}
+function chosen(it) { return state[it.id]?.option || it.recommend || (it.options ? it.options[0].key : null); }
+function sheet(it) {
+  const st = state[it.id] || {};
+  const opt = chosen(it);
+  const edits = it.options ? it.options.find(o => o.key === opt).edits : it.edits;
+  const opts = it.options ? `<div class="opts" role="radiogroup" aria-label="Choose one">${it.options.map(o => `<label><input type="radio" name="o-${it.id}" value="${esc(o.key)}" ${o.key===opt?'checked':''}> ${esc(o.label)}${o.key===it.recommend?'<span class="rec">Suggested</span>':''}</label>`).join('')}</div>` : '';
+  return `<section class="sheet" id="c-${it.id}" data-id="${it.id}">
+    <div class="hd"><div class="meta"><span class="id">${it.id}</span><span>${esc(D.docs[it.doc])}</span><span>·</span><span>${esc(it.section)}</span></div>
+    <h2>${esc(it.title)}</h2><p class="why">${esc(it.why)}</p></div>
+    ${opts}${edits.map(editHtml).join('')}
+    <div class="so">
+      <button class="ap" data-s="approved" aria-pressed="${st.status==='approved'}">Approve</button>
+      <button class="rj" data-s="rejected" aria-pressed="${st.status==='rejected'}">Reject</button>
+      <button class="ch" data-s="changes" aria-pressed="${st.status==='changes'}">Ask for changes</button>
+      <span class="saved" id="s-${it.id}">${st.at ? 'Saved' : ''}</span>
+      <div class="note ${st.status==='changes'||st.note?'show':''}"><label class="lab" for="n-${it.id}">What should change?</label><textarea id="n-${it.id}">${esc(st.note)}</textarea></div>
+    </div></section>`;
+}
+function render() {
+  const m = $('#main');
+  if (filter.startsWith('d-')) {
+    const doc = filter.slice(2);
+    m.innerHTML = `<p class="legend">The whole ${esc(D.docs[doc])} with every proposed change applied (suggested options). Struck red = removed, green = added; each mark shows its change number.</p><article class="draft">${D.drafts[doc]}</article>`;
+    return;
+  }
+  const list = items.filter(i => filter==='all' || (filter==='open' ? !state[i.id]?.status || state[i.id].status==='changes' : i.doc===filter));
+  m.innerHTML = list.length ? list.map(sheet).join('') : '<p class="legend">Nothing left here.</p>';
+}
+function summary() {
+  const n = items.length, v = Object.values(state);
+  const a = v.filter(x => x.status==='approved').length, r = v.filter(x => x.status==='rejected').length, c = v.filter(x => x.status==='changes').length;
+  $('#count').innerHTML = `<b>${a}</b> approved · <b>${r}</b> rejected · <b>${c}</b> asked to change · <b>${n-a-r-c}</b> to go`;
+  $('#strip').innerHTML = items.map(i => `<a href="#c-${i.id}" class="${state[i.id]?.status||''}" title="${esc(i.title)}">${i.id}</a>`).join('');
+}
+$('#strip').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (filter.startsWith('d-') || !document.querySelector(a.getAttribute('href'))) { filter='all'; for (const x of $('#bar').children) x.setAttribute('aria-pressed', x.dataset.f==='all'); render(); } document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'}); });
+
+async function save(id) {
+  const st = state[id]; st.at = new Date().toISOString();
+  const tag = document.getElementById('s-' + id);
+  if (!db) { if (tag) tag.textContent = 'Not saved (offline)'; return; }
+  try { await db.doc('decisions/' + id).set({status: st.status || null, option: st.option || null, note: st.note || '', at: st.at}); if (tag) tag.textContent = 'Saved'; }
+  catch (err) { if (tag) tag.textContent = 'Could not save, try again'; }
+}
+$('#main').addEventListener('click', e => {
+  const b = e.target.closest('.so button'); if (!b) return;
+  const sec = b.closest('.sheet'), id = sec.dataset.id, it = byId[id];
+  const st = state[id] ||= {};
+  st.status = st.status === b.dataset.s ? null : b.dataset.s;
+  if (it.options) st.option = chosen(it);
+  for (const x of sec.querySelectorAll('.so button')) x.setAttribute('aria-pressed', x.dataset.s === st.status);
+  sec.querySelector('.note').classList.toggle('show', st.status === 'changes' || !!st.note);
+  summary(); save(id);
+});
+$('#main').addEventListener('change', e => {
+  if (e.target.type !== 'radio') return;
+  const sec = e.target.closest('.sheet'), id = sec.dataset.id;
+  const st = state[id] ||= {}; st.option = e.target.value;
+  const keep = window.scrollY; sec.outerHTML = sheet(byId[id]); scrollTo(0, keep);
+  if (st.status) save(id);
+});
+let t; $('#main').addEventListener('input', e => {
+  if (e.target.tagName !== 'TEXTAREA') return;
+  const id = e.target.closest('.sheet').dataset.id; (state[id] ||= {}).note = e.target.value;
+  clearTimeout(t); t = setTimeout(() => save(id), 700);
+});
+
+render(); summary();
+const timer = setTimeout(() => { $('#status').textContent = 'Decisions can’t be saved right now. Open this page from claude.ai while signed in.'; }, 10000);
+(async () => {
+  try {
+    db = window.claude ? await window.claude.use('db') : null;
+    if (!db) { clearTimeout(timer); $('#status').textContent = 'Decisions can’t be saved here. Open this page from claude.ai while signed in.'; return; }
+    db.collection('decisions').onSnapshot(snap => {
+      clearTimeout(timer);
+      const docs = snap.docs || snap;
+      for (const d of docs) { const v = d.data ? d.data() : d.data; const id = d.id; if (byId[id] && v) state[id] = {status: v.status, option: v.option, note: v.note, at: v.at}; }
+      $('#status').textContent = 'Your decisions save automatically, and Claude reads them from here.';
+      summary(); if (!document.activeElement || document.activeElement.tagName !== 'TEXTAREA') { const y = scrollY; render(); scrollTo(0, y); }
+    }, () => { clearTimeout(timer); $('#status').textContent = 'Couldn’t load saved decisions. Refresh to try again.'; });
+  } catch (err) { clearTimeout(timer); $('#status').textContent = 'Decisions can’t be saved right now.'; }
+})();
+}
+</script>
+</body>
+</html>
