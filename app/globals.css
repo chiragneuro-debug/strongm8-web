@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { background: #fff; color: #1c2630; }
+
+/* Legal pages: plain readable text from the original WordPress pages */
+.legal { line-height: 1.7; }
+.legal p { margin: 0 0 1rem; }
+.legal h2, .legal h3, .legal h4 { font-weight: 700; margin: 1.75rem 0 .75rem; color: #1c2630; }
+.legal ul, .legal ol { margin: 0 0 1rem 1.25rem; }
+.legal ul { list-style: disc; }
+.legal ol { list-style: decimal; }
+.legal li { margin: .25rem 0; }
+.legal a { color: #2B4C7E; text-decoration: underline; word-break: break-word; }
+.legal table { border-collapse: collapse; margin: 1rem 0; display: block; overflow-x: auto; }
+.legal td, .legal th { border: 1px solid #E3E7ED; padding: .5rem; vertical-align: top; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(45deg); }
