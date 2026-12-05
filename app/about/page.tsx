@@ -17,26 +17,25 @@ const steps: { t: string; body: React.ReactNode }[] = [
     body: <p>Spots are limited so I can give every client proper attention. Join the waitlist with your goals and I&apos;ll message you on WhatsApp when a spot opens. You then sign in to the StrongM8 app with the email you gave.</p>,
   },
   {
-    t: "Onboarding",
+    t: "About you",
     body: (
       <>
-        <p>In the app you pay the onboarding fee and fill in a short registration form with basic details and relevant health and fitness information. Then you book a 30-minute onboarding call.</p>
-        <p>On the call we discuss your goals, training history, sleep, health habits and anything else relevant. Afterwards I usually suggest blood tests, body composition testing and diet tracking, and I may ask for your training logs.</p>
+        <p>In the app you pay the onboarding fee and fill in About you: your goals, the days and times you can train, where you train and what equipment you have, your training history and a few health questions. It takes about 10 minutes.</p>
+        <p>From your answers the app suggests a level. I check it and confirm it, and if any of your health answers need a closer look, I go through them with you first.</p>
       </>
     ),
   },
   {
-    t: "Assessment",
-    body: (
-      <>
-        <p>Next you complete the suggested tests and a Health &amp; Fitness Assessment: a medical questionnaire, your blood reports, and simple tests of body composition, strength, endurance, flexibility, balance and aerobic capacity.</p>
-        <p>Then we have a 30-minute assessment call to go through your results, identify problem areas, set training and nutrition goals and choose the best plan for you.</p>
-      </>
-    ),
+    t: "Fitness tests",
+    body: <p>Once your level is confirmed, your fitness tests open in the app: simple tests of strength, endurance, flexibility, balance and aerobic fitness, chosen for your level. They take about 45 minutes, mostly on your own. You also share your recent workouts and keep a 3-day food log.</p>,
+  },
+  {
+    t: "Start call",
+    body: <p>Within a week of your tests opening, we have a Start call of about 40 minutes. We go through your results and your goals and set up your first week of training. You book it in the app.</p>,
   },
   {
     t: "Subscribe",
-    body: <p>When your plan is ready, the app lets you know. You subscribe weekly in the app and your plan opens. I also usually ask clients to take progress photos at the start. This is completely optional.</p>,
+    body: <p>When your plan is ready, the app lets you know. You subscribe weekly in the app and Week 1 opens, usually about a week after you paid the onboarding fee. I also usually ask clients to take progress photos at the start. This is completely optional.</p>,
   },
   {
     t: "Train",
@@ -44,6 +43,7 @@ const steps: { t: string; body: React.ReactNode }[] = [
       <>
         <p>Your weekly plan is in the StrongM8 app, with guidance on how to do every exercise. It usually includes mobility, resistance and cardiovascular training, plus anything else your goals need. You log your sessions, weight and nutrition in the app.</p>
         <p>You also record the last set of each resistance exercise and upload it in the app so I can check your technique. This isn&apos;t optional until I&apos;m confident in your technique.</p>
+        <p>In your first two weeks you test how many reps you can do on the main lifts, so I can set your weights. By Week 4, please send recent blood test reports (less than 6 months old) and a body composition scan, ideally DEXA. If I need them before you start, I&apos;ll tell you.</p>
       </>
     ),
   },

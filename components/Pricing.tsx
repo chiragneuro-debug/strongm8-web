@@ -8,7 +8,7 @@ export function Pricing() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-muted">Onboarding (once)</p>
           <p className="mt-1 text-4xl font-extrabold text-ink">{PRICES.onboarding}</p>
-          <p className="mt-2 text-sm text-muted">Registration, onboarding call, health &amp; fitness assessment and assessment call.</p>
+          <p className="mt-2 text-sm text-muted">Registration, your fitness tests and your Start call.</p>
         </div>
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-muted">Coaching</p>

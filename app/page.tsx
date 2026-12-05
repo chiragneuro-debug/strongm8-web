@@ -16,7 +16,7 @@ const goals = [
 ];
 
 const features = [
-  { t: "A plan built on your tests", d: "We start with your blood tests, body composition and fitness tests, so your plan fits your health, not a template." },
+  { t: "A plan built on your tests", d: "We start with your fitness tests and training history, then add blood tests and body composition by Week 4, so your plan fits your health, not a template." },
   { t: "Your program in the StrongM8 app", d: "Each week's sessions are in the app, with how to do every exercise. Log your sets as you go." },
   { t: "Technique checked on video", d: "Record your last set and upload it in the app. I review your form until I'm confident in your technique." },
   { t: "A weekly check-in call", d: "A short video call every week on your progress, technique, weight and nutrition, and next week's plan." },
@@ -25,9 +25,9 @@ const features = [
 ];
 
 const steps = [
-  { t: "Join the waitlist", d: "Tell me your goals. I'll message you on WhatsApp when a spot opens." },
-  { t: "Onboarding", d: "Sign in to the app, register and book a 30-minute onboarding call about your goals, health and habits." },
-  { t: "Assessment", d: "Complete the tests I suggest, then we go through your results on a 30-minute assessment call." },
+  { t: "Join the waitlist", d: "Tell me your goals. I'll message you when a spot opens." },
+  { t: "About you", d: "In the app, pay the onboarding fee and tell me your goals, schedule, training history and health. I confirm your level." },
+  { t: "Tests and Start call", d: "Do a few simple fitness tests (about 45 minutes), then we go through your results on a Start call within a week." },
   { t: "Train", d: "Subscribe weekly and start your plan, with video technique checks and a weekly check-in." },
 ];
 

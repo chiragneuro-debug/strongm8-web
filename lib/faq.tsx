@@ -4,7 +4,7 @@ import { PRICES } from "@/lib/site";
 export const homeFaq: QA[] = [
   {
     q: "How much does it cost?",
-    a: <p>From {PRICES.from}: a one-time {PRICES.onboarding} onboarding fee (registration, onboarding and assessment), then {PRICES.weekly} a week. Outside India it&apos;s {PRICES.weeklyAbroad} a week, and the onboarding fee converts at the day&apos;s rate. Until {PRICES.until} it&apos;s {PRICES.onboardingNow} onboarding and {PRICES.weeklyNow} a week. Prices may change.</p>,
+    a: <p>From {PRICES.from}: a one-time {PRICES.onboarding} onboarding fee (registration, your fitness tests and your Start call), then {PRICES.weekly} a week. Outside India it&apos;s {PRICES.weeklyAbroad} a week, and the onboarding fee converts at the day&apos;s rate. Until {PRICES.until} it&apos;s {PRICES.onboardingNow} onboarding and {PRICES.weeklyNow} a week. Prices may change.</p>,
   },
   {
     q: "Are there any discounts?",
@@ -23,8 +23,8 @@ export const homeFaq: QA[] = [
     q: "What tests will I need?",
     a: (
       <>
-        <p>Recent blood test reports (less than 6 months old). Most of these are routine health-check tests; if you already have them, you won&apos;t need to repeat them.</p>
-        <p>A body composition analysis, ideally a DEXA scan. If that isn&apos;t available to you, an impedance scale or skinfold calipers work too. You&apos;ll also do a few simple tests of strength, endurance, flexibility, balance and aerobic fitness.</p>
+        <p>Before you start, a few simple tests of strength, endurance, flexibility, balance and aerobic fitness, chosen for your level. They take about 45 minutes and you do them in the app.</p>
+        <p>By Week 4 of training: recent blood test reports (less than 6 months old) and a body composition analysis, ideally a DEXA scan. Most of the blood tests are routine health-check tests; if you already have them, you won&apos;t need to repeat them. If a DEXA scan isn&apos;t available to you, an impedance scale or skinfold calipers work too.</p>
       </>
     ),
   },
