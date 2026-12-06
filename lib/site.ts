@@ -11,13 +11,9 @@ export const SLOTS_OPEN = false;
 
 // Prices (must match the app's price tables).
 export const PRICES = {
-  from: "1 January 2027",
   onboarding: "₹4,000",
   weekly: "₹1,500",
   weeklyAbroad: "US$18 · £14 · €15 · CA$24 · HK$135",
-  until: "31 December 2026",
-  onboardingNow: "₹2,000",
-  weeklyNow: "₹1,000",
 };
 
 export const NAV = [

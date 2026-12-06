@@ -4,7 +4,7 @@ import { PRICES } from "@/lib/site";
 export const homeFaq: QA[] = [
   {
     q: "How much does it cost?",
-    a: <p>From {PRICES.from}: a one-time {PRICES.onboarding} onboarding fee (registration, your fitness tests and your Start call), then {PRICES.weekly} a week. Outside India it&apos;s {PRICES.weeklyAbroad} a week, and the onboarding fee converts at the day&apos;s rate. Until {PRICES.until} it&apos;s {PRICES.onboardingNow} onboarding and {PRICES.weeklyNow} a week. Prices may change.</p>,
+    a: <p>A one-time {PRICES.onboarding} onboarding fee (registration, your fitness tests and your Start call), then {PRICES.weekly} a week. Outside India it&apos;s {PRICES.weeklyAbroad} a week, and the onboarding fee converts at the day&apos;s rate. Prices may change.</p>,
   },
   {
     q: "Are there any discounts?",

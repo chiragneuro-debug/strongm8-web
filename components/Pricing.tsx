@@ -17,7 +17,6 @@ export function Pricing() {
         </div>
       </div>
       <p className="mt-6 rounded-lg bg-paper px-4 py-3 text-sm text-muted">
-        Prices from {PRICES.from}. Until {PRICES.until}: {PRICES.onboardingNow} onboarding and {PRICES.weeklyNow} a week.
         Payments are made securely in the StrongM8 app through Razorpay.
       </p>
       <JoinButton className="mt-6 w-full sm:w-auto" />
