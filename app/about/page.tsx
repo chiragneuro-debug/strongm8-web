@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SLOTS_OPEN } from "@/lib/site";
 import { JoinButton } from "@/components/JoinButton";
 import { Pricing } from "@/components/Pricing";
 import { Faq } from "@/components/Faq";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 const steps: { t: string; body: React.ReactNode }[] = [
   {
     t: "Join the waitlist",
-    body: <p>Spots are limited so I can give every client proper attention. Join the waitlist with your goals and I&apos;ll message you on WhatsApp when a spot opens. You then sign in to the StrongM8 app with the email you gave.</p>,
+    body: <p>Spots are limited so I can give every client proper attention. {SLOTS_OPEN ? "Coaching slots are open now: join the waitlist with your goals and I'll message you on WhatsApp to get started." : "Join the waitlist with your goals and I'll message you on WhatsApp when a spot opens."} You then sign in to the StrongM8 app with the email you gave.</p>,
   },
   {
     t: "About you",

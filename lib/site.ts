@@ -6,8 +6,8 @@ export const EMAIL = "admin@strongm8.com";
 export const COMPANY = "Neuroxis Enterprises (OPC) Private Limited";
 export const ADDRESS = "101 Oxford Towers, 139 HAL Old Airport Road, Hulsur, Bangalore, Karnataka, India 560008";
 
-// Slots: set OPEN to true when you're taking new clients straight away.
-export const SLOTS_OPEN = false;
+// Slots: true = coaching slots open (sign up through the waitlist); false = full.
+export const SLOTS_OPEN = true;
 
 // Prices (must match the app's price tables).
 export const PRICES = {

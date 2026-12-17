@@ -25,7 +25,7 @@ const features = [
 ];
 
 const steps = [
-  { t: "Join the waitlist", d: "Tell me your goals. I'll message you when a spot opens." },
+  { t: "Join the waitlist", d: SLOTS_OPEN ? "Tell me your goals. Slots are open, so I'll message you soon to get started." : "Tell me your goals. I'll message you when a spot opens." },
   { t: "About you", d: "In the app, pay the onboarding fee and tell me your goals, schedule, training history and health. I confirm your level." },
   { t: "Tests and Start call", d: "Do a few simple fitness tests (about 45 minutes), then we go through your results on a Start call within a week." },
   { t: "Train", d: "Subscribe weekly and start your plan, with video technique checks and a weekly check-in." },
@@ -65,12 +65,12 @@ export default function Home() {
               See how it works ↓
             </Link>
           </div>
-          {!SLOTS_OPEN && (
-            <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-amber" />
-              All spots are full right now. Join the waitlist and I&apos;ll message you when one opens.
-            </p>
-          )}
+          <p className="mt-4 flex items-center gap-2 text-sm text-muted">
+            <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${SLOTS_OPEN ? "bg-green-600" : "bg-amber"}`} />
+            {SLOTS_OPEN
+              ? "Coaching slots are open now. Sign up through the waitlist and I'll message you to get started."
+              : "All spots are full right now. Join the waitlist and I'll message you when one opens."}
+          </p>
         </div>
       </section>
 
@@ -139,7 +139,7 @@ export default function Home() {
         <div className="rounded-3xl bg-navy px-6 py-12 text-center text-white sm:px-12">
           <h2 className="text-3xl font-extrabold tracking-tight">Tomorrow will never come. Start today.</h2>
           <p className="mx-auto mt-3 max-w-xl text-navy-tint">
-            {SLOTS_OPEN ? "Spots are open now." : "Spots are full right now, and the waitlist is first come, first served."}
+            {SLOTS_OPEN ? "Coaching slots are open now. Sign up through the waitlist." : "Spots are full right now, and the waitlist is first come, first served."}
           </p>
           <JoinButton className="mt-7" />
         </div>

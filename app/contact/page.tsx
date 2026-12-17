@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ADDRESS, APP_URL, COMPANY, EMAIL } from "@/lib/site";
+import { ADDRESS, APP_URL, COMPANY, EMAIL, SLOTS_OPEN } from "@/lib/site";
 import { JoinButton } from "@/components/JoinButton";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export default function Contact() {
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-line p-5">
           <h2 className="font-bold">Want to train with me?</h2>
-          <p className="mt-2 text-muted">Join the waitlist and I&apos;ll message you on WhatsApp when a spot opens.</p>
+          <p className="mt-2 text-muted">{SLOTS_OPEN ? "Coaching slots are open now. Join the waitlist and I'll message you on WhatsApp to get started." : "Join the waitlist and I'll message you on WhatsApp when a spot opens."}</p>
           <JoinButton size="sm" className="mt-4" />
         </div>
         <div className="rounded-2xl border border-line p-5">
